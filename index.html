@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d18" />
+  <title>M CHAT — Private Messenger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div><b>M CHAT</b><small>PRIVATE MESSENGER</small></div>
+      </div>
+      <div class="profile-card">
+        <button class="avatar my-avatar avatar-button" id="profilePhotoBtn" title="تغيير صورة البروفايل"><span id="myAvatarFallback">M</span><img id="myAvatarImage" class="avatar-image hidden" alt="صورتك الشخصية"></button>
+        <div class="profile-copy"><b id="myName">ضيف M CHAT</b><small>متصل الآن</small></div>
+        <span class="online-dot"></span>
+      </div>
+      <div class="side-heading"><span>المحادثات</span><button id="newChatBtn" class="icon-btn" title="محادثة جديدة">＋</button></div>
+      <label class="search"><span>⌕</span><input id="searchInput" placeholder="ابحث في المحادثات..." /></label>
+      <div id="chatList" class="chat-list"></div>
+      <div class="sidebar-bottom"><span class="lock">🔒</span><span>مساحتك الخاصة</span><button id="settingsBtn">الإعدادات</button></div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <div class="chat-person">
+          <div class="avatar" id="activeAvatar">A</div>
+          <div><b id="activeName">أهلاً بيك في M CHAT</b><small id="activeStatus">اختار محادثة وابدأ الكلام</small></div>
+        </div>
+        <div class="header-actions"><span class="secure-label">● وضع تجريبي</span><button class="icon-btn" id="infoBtn" title="معلومات">ⓘ</button></div>
+      </header>
+      <div id="welcome" class="welcome">
+        <div class="welcome-logo">M</div>
+        <h1>أهلاً بيك في <span>M CHAT</span></h1>
+        <p>مكان بسيط للكلام مع أصحابك — رسائل وإيموجي وبس.</p>
+        <button class="primary-btn" id="welcomeNewBtn">ابدأ محادثة <span>←</span></button>
+      </div>
+      <div id="messages" class="messages hidden"></div>
+      <form id="messageForm" class="composer hidden">
+        <button type="button" class="emoji-btn" id="emojiBtn" aria-label="إيموجي">☺</button>
+        <input id="messageInput" autocomplete="off" maxlength="2000" placeholder="اكتب رسالتك هنا..." />
+        <button class="send-btn" type="submit">إرسال <span>➤</span></button>
+        <div id="emojiTray" class="emoji-tray hidden">
+          😀 😂 🥰 😍 ❤️ 💙 🔥 👍 👏 😎 🤍 😭 🙏 🎉 🫶
+        </div>
+      </form>
+      <div class="demo-note">نسخة تجريبية: رقم الهاتف فقط، بدون SMS أو OTP أو كلمة مرور.</div>
+    </section>
+  </main>
+
+  <dialog id="loginDialog" class="modal">
+    <form method="dialog" id="loginForm" class="modal-card">
+      <div class="modal-logo">M</div><h2>أهلاً بيك في M CHAT</h2>
+      <p>اكتب رقم موبايلك فقط واضغط دخول. هتدخل مباشرة من غير أكواد أو رسائل أو كلمة مرور.</p>
+      <div class="phone-entry">
+        <select id="countryCode" aria-label="اختيار الدولة">
+          <option value="+20" data-flag="🇪🇬" selected>🇪🇬 مصر (+20)</option>
+          <option value="+966">🇸🇦 السعودية (+966)</option><option value="+971">🇦🇪 الإمارات (+971)</option>
+          <option value="+965">🇰🇼 الكويت (+965)</option><option value="+974">🇶🇦 قطر (+974)</option>
+          <option value="+973">🇧🇭 البحرين (+973)</option><option value="+968">🇴🇲 عُمان (+968)</option>
+          <option value="+962">🇯🇴 الأردن (+962)</option><option value="+961">🇱🇧 لبنان (+961)</option>
+          <option value="+964">🇮🇶 العراق (+964)</option><option value="+963">🇸🇾 سوريا (+963)</option>
+          <option value="+212">🇲🇦 المغرب (+212)</option><option value="+213">🇩🇿 الجزائر (+213)</option>
+          <option value="+216">🇹🇳 تونس (+216)</option><option value="+218">🇱🇾 ليبيا (+218)</option>
+          <option value="+249">🇸🇩 السودان (+249)</option><option value="+1">🇺🇸 أمريكا / كندا (+1)</option>
+          <option value="+44">🇬🇧 بريطانيا (+44)</option><option value="+49">🇩🇪 ألمانيا (+49)</option>
+          <option value="+33">🇫🇷 فرنسا (+33)</option><option value="+90">🇹🇷 تركيا (+90)</option>
+        </select>
+        <input id="phoneInput" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="رقم الهاتف" required />
+      </div>
+      <button class="primary-btn" id="phoneContinueBtn" type="submit">دخول إلى التطبيق</button>
+      <small id="loginHint">رقم الهاتف فقط — بدون كود وبدون كلمة مرور.</small>
+      <p id="loginError" class="login-error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="newChatDialog" class="modal">
+    <form method="dialog" id="newChatForm" class="modal-card">
+      <button class="close-btn" value="cancel" aria-label="إغلاق">×</button>
+      <h2>محادثة جديدة</h2><p>اكتب رقم الموبايل المسجل به صاحبك في M CHAT.</p>
+      <input id="friendInput" maxlength="128" type="tel" inputmode="tel" placeholder="رقم موبايل صاحبك" required />
+      <button class="primary-btn" value="default">إنشاء محادثة</button>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog" class="modal-card">
+      <button class="close-btn" value="cancel" aria-label="إغلاق">×</button>
+      <h2>الإعدادات</h2>
+      <div class="profile-editor"><div class="avatar profile-preview" id="settingsAvatar">M</div><div><b>صورتك الشخصية</b><small>اختار صورة تظهر في ملفك الشخصي</small></div><button type="button" class="secondary-btn" id="choosePhotoBtn">تغيير الصورة</button><input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
+      <div class="setting-row"><span>المظهر</span><b>Glass — زجاجي</b></div>
+      <div class="setting-row"><span>نوع المحتوى</span><b>رسائل نصية وإيموجي</b></div>
+      <div class="setting-row"><span>الحالة</span><b>تسجيل برقم الهاتف</b></div>
+      <button class="secondary-btn" id="changeNameBtn" type="button">تسجيل الخروج</button>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
